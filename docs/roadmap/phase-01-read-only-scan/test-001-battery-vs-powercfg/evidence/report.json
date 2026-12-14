@@ -1,7 +1,7 @@
 {
   "schemaVersion": "0.1",
   "appVersion": "0.1.0",
-  "sessionId": "2f11dc8962cc42e2a4fe963f013938e1",
+  "sessionId": "42d963a1df6c4ec887c9cffe79dfefd7",
   "device": {
     "manufacturer": "HP",
     "model": "Victus by HP Gaming Laptop 16-s1xxx",
@@ -57,11 +57,11 @@
       }
     ]
   },
-  "startedAt": "2026-12-14T14:00:51.0108211+07:00",
-  "finishedAt": "2026-12-14T14:00:54.7241923+07:00",
+  "startedAt": "2026-12-14T14:25:59.5543897+07:00",
+  "finishedAt": "2026-12-14T14:26:03.0631713+07:00",
   "verdict": "PASS_WITH_ISSUES",
   "verdictReasons": [
-    "4 item(s) need attention: Battery, Devices \u0026 drivers, Windows health, Security status"
+    "3 item(s) need attention: Battery, Devices \u0026 drivers, Windows health"
   ],
   "capabilities": [
     {
@@ -272,7 +272,7 @@
         }
       ],
       "ruleVersion": "0.1",
-      "recordedAt": "2026-12-14T07:00:53.221455+00:00"
+      "recordedAt": "2026-12-14T07:26:01.5647818+00:00"
     },
     {
       "testId": "BATTERY",
@@ -360,7 +360,7 @@
       "notes": "The battery driver reports AC disconnected while Windows reports AC connected. Confirm the charger state with the guided charger test. Battery health 78.4% is below the warning threshold.",
       "reasonCode": "INCONSISTENT_PROVIDER_DATA",
       "ruleVersion": "0.1",
-      "recordedAt": "2026-12-14T07:00:52.5600807+00:00"
+      "recordedAt": "2026-12-14T07:26:01.0322705+00:00"
     },
     {
       "testId": "COOLING",
@@ -452,7 +452,7 @@
         }
       ],
       "ruleVersion": "0.1",
-      "recordedAt": "2026-12-14T07:00:52.5744175+00:00"
+      "recordedAt": "2026-12-14T07:26:01.042956+00:00"
     },
     {
       "testId": "CPU",
@@ -498,7 +498,7 @@
         },
         {
           "name": "LoadPercent",
-          "numericValue": 43,
+          "numericValue": 41,
           "unit": "%",
           "source": "WMI:Win32_Processor",
           "availability": "MEASURED"
@@ -511,7 +511,7 @@
         }
       ],
       "ruleVersion": "0.1",
-      "recordedAt": "2026-12-14T07:00:52.4275281+00:00"
+      "recordedAt": "2026-12-14T07:26:00.9301252+00:00"
     },
     {
       "testId": "DEVICES_AND_DRIVERS",
@@ -523,7 +523,7 @@
       "measurements": [
         {
           "name": "PnpDeviceCount",
-          "numericValue": 247,
+          "numericValue": 246,
           "unit": "count",
           "source": "WMI:Win32_PnPEntity",
           "availability": "MEASURED"
@@ -544,7 +544,7 @@
       ],
       "notes": "1 device(s) reported a config manager error code.",
       "ruleVersion": "0.1",
-      "recordedAt": "2026-12-14T07:00:52.9882631+00:00"
+      "recordedAt": "2026-12-14T07:26:01.3674919+00:00"
     },
     {
       "testId": "DISPLAY",
@@ -643,7 +643,7 @@
         }
       ],
       "ruleVersion": "0.1",
-      "recordedAt": "2026-12-14T07:00:52.6261623+00:00"
+      "recordedAt": "2026-12-14T07:26:01.0818496+00:00"
     },
     {
       "testId": "GPU",
@@ -747,7 +747,7 @@
         }
       ],
       "ruleVersion": "0.1",
-      "recordedAt": "2026-12-14T07:00:52.4555738+00:00"
+      "recordedAt": "2026-12-14T07:26:00.9530881+00:00"
     },
     {
       "testId": "MEMORY",
@@ -766,7 +766,7 @@
         },
         {
           "name": "FreePhysicalMemoryBytes",
-          "numericValue": 3737370624,
+          "numericValue": 6866259968,
           "unit": "bytes",
           "source": "WMI:Win32_OperatingSystem",
           "availability": "MEASURED"
@@ -889,7 +889,7 @@
         }
       ],
       "ruleVersion": "0.1",
-      "recordedAt": "2026-12-14T07:00:52.4796363+00:00"
+      "recordedAt": "2026-12-14T07:26:00.9734726+00:00"
     },
     {
       "testId": "NETWORK",
@@ -972,14 +972,14 @@
         }
       ],
       "ruleVersion": "0.1",
-      "recordedAt": "2026-12-14T07:00:53.4556367+00:00"
+      "recordedAt": "2026-12-14T07:26:01.7876462+00:00"
     },
     {
       "testId": "SECURITY_STATUS",
       "title": "Security status",
       "requirementId": "FR-022",
       "mode": "AUTOMATIC",
-      "status": "WARNING",
+      "status": "PASS",
       "source": "WMI:SecurityCenter2 / Win32_Service",
       "measurements": [
         {
@@ -991,7 +991,7 @@
         },
         {
           "name": "Antivirus.Windows Defender",
-          "displayValue": "Disabled",
+          "displayValue": "Enabled, signatures up to date",
           "source": "SecurityCenter2",
           "availability": "MEASURED"
         },
@@ -1014,9 +1014,8 @@
           "availability": "MEASURED"
         }
       ],
-      "notes": "Antivirus \u0027Windows Defender\u0027 does not report as enabled.",
       "ruleVersion": "0.1",
-      "recordedAt": "2026-12-14T07:00:54.7193047+00:00"
+      "recordedAt": "2026-12-14T07:26:03.0586708+00:00"
     },
     {
       "testId": "STORAGE",
@@ -1091,14 +1090,14 @@
         },
         {
           "name": "VolumeC.FreeBytes",
-          "numericValue": 287805644800,
+          "numericValue": 289024802816,
           "unit": "bytes",
           "source": "WMI:Win32_LogicalDisk",
           "availability": "MEASURED"
         },
         {
           "name": "VolumeC.FreePercent",
-          "numericValue": 28.136719299146034,
+          "numericValue": 28.255907742796378,
           "unit": "%",
           "source": "WMI:Win32_LogicalDisk",
           "availability": "MEASURED"
@@ -1111,7 +1110,7 @@
         }
       ],
       "ruleVersion": "0.1",
-      "recordedAt": "2026-12-14T07:00:52.5304214+00:00"
+      "recordedAt": "2026-12-14T07:26:01.0091486+00:00"
     },
     {
       "testId": "SYSTEM_INVENTORY",
@@ -1165,7 +1164,7 @@
         }
       ],
       "ruleVersion": "0.1",
-      "recordedAt": "2026-12-14T07:00:51.3680902+00:00"
+      "recordedAt": "2026-12-14T07:25:59.879659+00:00"
     },
     {
       "testId": "WINDOWS_HEALTH",
@@ -1212,7 +1211,7 @@
       ],
       "notes": "Unexpected shutdown or bugcheck events were found in the last 90 days.",
       "ruleVersion": "0.1",
-      "recordedAt": "2026-12-14T07:00:54.3621777+00:00"
+      "recordedAt": "2026-12-14T07:26:02.701981+00:00"
     }
   ],
   "operator": {}

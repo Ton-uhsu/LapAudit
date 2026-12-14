@@ -55,12 +55,44 @@ public sealed class SecurityScanModule : ScanModuleBase
             var name = product.String("displayName") ?? "unknown antivirus";
             builder.Add(Measurement.Text("Antivirus." + name, DescribeProductState(state), "SecurityCenter2"));
 
-            // 0x10 in the high word means "enabled"; 0x00 means disabled.
-            if (state is { } value && ((value >> 16) & 0xFF) != 0x10)
+            if (state is { } value && !IsProductEnabled(value))
             {
                 builder.Escalate(ResultStatus.Warning).Note($"Antivirus '{name}' does not report as enabled.");
             }
         }
+    }
+
+    /// <summary>
+    /// Windows Security Center packs the state into three bytes, e.g. a healthy Defender
+    /// reports <c>0x061100</c>:
+    /// <list type="bullet">
+    /// <item>high byte — provider class;</item>
+    /// <item>middle byte — <c>0x10</c> means the provider is enabled;</item>
+    /// <item>low byte — <c>0x00</c> means definitions are up to date, <c>0x10</c> means stale.</item>
+    /// </list>
+    /// Comparing the whole middle byte against <c>0x10</c> is a common mistake that reports
+    /// a healthy machine as unprotected.
+    /// </summary>
+    public static SecurityProductState DecodeProductState(uint productState) => new(
+        Enabled: ((productState >> 8) & 0x10) != 0,
+        DefinitionsCurrent: (productState & 0xFF) == 0x00);
+
+    private static bool IsProductEnabled(uint productState) => DecodeProductState(productState).Enabled;
+
+    private static string DescribeProductState(uint? state)
+    {
+        if (state is null)
+        {
+            return "unknown";
+        }
+
+        var decoded = DecodeProductState(state.Value);
+        return decoded switch
+        {
+            { Enabled: false } => "Disabled",
+            { DefinitionsCurrent: true } => "Enabled, signatures up to date",
+            _ => "Enabled",
+        };
     }
 
     private static void AddFirewall(ResultBuilder builder)
@@ -88,22 +120,10 @@ public sealed class SecurityScanModule : ScanModuleBase
             }
         }
     }
-
-    private static string DescribeProductState(uint? state)
-    {
-        if (state is null)
-        {
-            return "unknown";
-        }
-
-        var value = state.Value;
-        var enabled = ((value >> 16) & 0xFF) == 0x10;
-        var upToDate = ((value >> 16) & 0xFF) == 0x10 && (value & 0x10) == 0x10;
-        return enabled
-            ? upToDate ? "Enabled, signatures up to date" : "Enabled"
-            : "Disabled";
-    }
 }
+
+/// <summary>Decoded Windows Security Center product state.</summary>
+public readonly record struct SecurityProductState(bool Enabled, bool DefinitionsCurrent);
 
 /// <summary>Reports whether the process can read the privileged surfaces.</summary>
 public static class ElevationContext
