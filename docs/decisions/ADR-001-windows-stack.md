@@ -2,6 +2,8 @@
 
 **Proposed · 2026-12-14** อิงข้อ 8–9 และ 17 ของต้นฉบับ
 
+> **สถานะ 2026-12-14:** ยังเป็น Proposed แต่ผ่านการพิสูจน์บางส่วนแล้ว — .NET 10 + win-x64 สแกนจริงด้วยสิทธิ์ผู้ใช้ทั่วไปได้โดยไม่ต้องติดตั้ง runtime แยก และเทียบค่าแบตเตอรี่ตรงกับ `powercfg /batteryreport` ดู [test-001](../roadmap/phase-01-read-only-scan/test-001-battery-vs-powercfg/results.md) ส่วนที่ยังไม่พิสูจน์คือ WPF UI, การรันจาก USB จริง และ code signing
+
 ## บริบทและข้อเสนอ
 
 RAW-001, RAW-004, RAW-006 และ NFR-001–003 เน้นการเปิดจาก USB บน Windows x64 แบบออฟไลน์ จึงเสนอให้ทดลอง C# กับ WPF และ .NET 10 แบบ self-contained ก่อน การเลือกนี้ผูก UI กับ Windows และต้องแจก runtime ไปพร้อมแอป

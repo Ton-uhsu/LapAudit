@@ -20,4 +20,5 @@ public static class ReasonCodes
     public const string UnexpectedFailure = "UNEXPECTED_FAILURE";
     public const string Cancelled = "CANCELLED";
     public const string InsufficientEvidence = "INSUFFICIENT_EVIDENCE";
+    public const string InconsistentProviderData = "INCONSISTENT_PROVIDER_DATA";
 }

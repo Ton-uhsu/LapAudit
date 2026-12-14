@@ -20,7 +20,7 @@ public partial class ReportJsonContext : JsonSerializerContext
 {
     private static readonly Lazy<JsonSerializerOptions> Cached = new(CreateOptions);
 
-    public static JsonSerializerOptions Options => Cached.Value;
+    public static JsonSerializerOptions SerializerOptions => Cached.Value;
 
     private static JsonSerializerOptions CreateOptions()
     {
@@ -41,8 +41,8 @@ public partial class ReportJsonContext : JsonSerializerContext
     }
 
     public static string SerializeReport(InspectionReport report) =>
-        JsonSerializer.Serialize(report, Options);
+        JsonSerializer.Serialize(report, SerializerOptions);
 
     public static InspectionReport? DeserializeReport(string json) =>
-        JsonSerializer.Deserialize<InspectionReport>(json, Options);
+        JsonSerializer.Deserialize<InspectionReport>(json, SerializerOptions);
 }

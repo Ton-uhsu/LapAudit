@@ -19,4 +19,14 @@ LapAudit ช่วยผู้ตรวจเช็กโน้ตบุ๊ก W
 - [การจัดชุดโปรแกรมบน USB](guides/portable-release.md) · ข้อ 13
 - [ความเสี่ยงและหลักฐานที่ต้องตรวจสอบ](guides/validation.md) · ข้อ 14 และ 16
 
+## ความคืบหน้า
+
+| เฟส | สรุป | หลักฐาน |
+| --- | --- | --- |
+| [Phase 01 · Read-only scan](roadmap/phase-01-read-only-scan/README.md) | สแกนระบบ 12 โมดูล + export JSON/HTML ทำงานบนเครื่องจริง | [test-001](roadmap/phase-01-read-only-scan/test-001-battery-vs-powercfg/results.md) |
+
+## โค้ด
+
+โครงสร้างตาม [ภาพรวมการออกแบบ](03-solution-design.md) ข้อ 11 อยู่ที่ `src/` มี `LapAudit.Probe` เป็น console harness สำหรับรันสแกนโดยไม่ต้องมี UI
+
 เมื่อปรับขอบเขต ให้เริ่มที่ 01 แล้วตรวจรหัสอ้างอิงใน 02 หากเปลี่ยนเทคโนโลยี ให้บันทึกเหตุผลใน ADR และปรับภาพรวมใน 03

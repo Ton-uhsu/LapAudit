@@ -1,0 +1,1219 @@
+{
+  "schemaVersion": "0.1",
+  "appVersion": "0.1.0",
+  "sessionId": "2f11dc8962cc42e2a4fe963f013938e1",
+  "device": {
+    "manufacturer": "HP",
+    "model": "Victus by HP Gaming Laptop 16-s1xxx",
+    "serialNumber": "CND51103M7",
+    "reportFolderName": "hp-victus-by-hp-gaming-laptop-16-s1xxx-cnd51103m7",
+    "osCaption": "Microsoft Windows 11 Home Single Language",
+    "osVersion": "10.0.26300",
+    "osBuild": "26300",
+    "architecture": "64-bit",
+    "biosVersion": "F.15",
+    "fields": [
+      {
+        "name": "Manufacturer",
+        "displayValue": "HP",
+        "source": "WMI:Win32_ComputerSystem",
+        "availability": "MEASURED"
+      },
+      {
+        "name": "Model",
+        "displayValue": "Victus by HP Gaming Laptop 16-s1xxx",
+        "source": "WMI:Win32_ComputerSystem",
+        "availability": "MEASURED"
+      },
+      {
+        "name": "SerialNumber",
+        "displayValue": "CND51103M7",
+        "source": "WMI:Win32_BIOS",
+        "availability": "MEASURED"
+      },
+      {
+        "name": "SystemUuid",
+        "displayValue": "5cfdff0e-fd73-11ef-a4f8-10b67610b1d6",
+        "source": "SMBIOS",
+        "availability": "MEASURED"
+      },
+      {
+        "name": "BiosVersion",
+        "displayValue": "F.15",
+        "source": "WMI:Win32_BIOS",
+        "availability": "MEASURED"
+      },
+      {
+        "name": "BiosReleaseDate",
+        "displayValue": "20250326000000.000000\u002B000",
+        "source": "WMI:Win32_BIOS",
+        "availability": "MEASURED"
+      },
+      {
+        "name": "MachineName",
+        "displayValue": "LAPTOP-TTT",
+        "source": "Environment",
+        "availability": "MEASURED"
+      }
+    ]
+  },
+  "startedAt": "2026-12-14T14:00:51.0108211+07:00",
+  "finishedAt": "2026-12-14T14:00:54.7241923+07:00",
+  "verdict": "PASS_WITH_ISSUES",
+  "verdictReasons": [
+    "4 item(s) need attention: Battery, Devices \u0026 drivers, Windows health, Security status"
+  ],
+  "capabilities": [
+    {
+      "moduleId": "CPU",
+      "status": "AVAILABLE",
+      "requiredPrivilege": "STANDARD_USER"
+    },
+    {
+      "moduleId": "GPU",
+      "status": "AVAILABLE",
+      "requiredPrivilege": "STANDARD_USER"
+    },
+    {
+      "moduleId": "MEMORY",
+      "status": "AVAILABLE",
+      "requiredPrivilege": "STANDARD_USER"
+    },
+    {
+      "moduleId": "STORAGE",
+      "status": "AVAILABLE",
+      "requiredPrivilege": "STANDARD_USER"
+    },
+    {
+      "moduleId": "BATTERY",
+      "status": "AVAILABLE",
+      "requiredPrivilege": "STANDARD_USER"
+    },
+    {
+      "moduleId": "COOLING",
+      "status": "AVAILABLE",
+      "requiredPrivilege": "STANDARD_USER"
+    },
+    {
+      "moduleId": "DISPLAY",
+      "status": "AVAILABLE",
+      "requiredPrivilege": "STANDARD_USER"
+    },
+    {
+      "moduleId": "DEVICES_AND_DRIVERS",
+      "status": "AVAILABLE",
+      "requiredPrivilege": "STANDARD_USER"
+    },
+    {
+      "moduleId": "AUDIO_ENDPOINTS",
+      "status": "AVAILABLE",
+      "requiredPrivilege": "STANDARD_USER"
+    },
+    {
+      "moduleId": "NETWORK",
+      "status": "AVAILABLE",
+      "requiredPrivilege": "STANDARD_USER"
+    },
+    {
+      "moduleId": "WINDOWS_HEALTH",
+      "status": "AVAILABLE",
+      "requiredPrivilege": "STANDARD_USER"
+    },
+    {
+      "moduleId": "SECURITY_STATUS",
+      "status": "AVAILABLE",
+      "requiredPrivilege": "STANDARD_USER"
+    }
+  ],
+  "results": [
+    {
+      "testId": "AUDIO_ENDPOINTS",
+      "title": "Audio, camera \u0026 input devices",
+      "requirementId": "FR-019",
+      "mode": "AUTOMATIC",
+      "status": "PASS",
+      "source": "WMI:Win32_SoundDevice / Win32_PnPEntity",
+      "measurements": [
+        {
+          "name": "SoundDeviceCount",
+          "numericValue": 7,
+          "unit": "count",
+          "source": "WMI:Win32_SoundDevice",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "CameraDeviceCount",
+          "numericValue": 3,
+          "unit": "count",
+          "source": "WMI:Win32_PnPEntity",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "KeyboardCount",
+          "numericValue": 3,
+          "unit": "count",
+          "source": "WMI:Win32_Keyboard",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "PointingDeviceCount",
+          "numericValue": 5,
+          "unit": "count",
+          "source": "WMI:Win32_PointingDevice",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Audio.NVIDIA High Definition Audio",
+          "displayValue": "OK",
+          "source": "WMI:Win32_SoundDevice",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Audio.AMD Streaming Audio Device",
+          "displayValue": "OK",
+          "source": "WMI:Win32_SoundDevice",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Audio.AMD High Definition Audio Device",
+          "displayValue": "OK",
+          "source": "WMI:Win32_SoundDevice",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Audio.AMD Audio Device",
+          "displayValue": "OK",
+          "source": "WMI:Win32_SoundDevice",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Audio.AMD USB Audio Device",
+          "displayValue": "OK",
+          "source": "WMI:Win32_SoundDevice",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Audio.NVIDIA Virtual Audio Device (Wave Extensible) (WDM)",
+          "displayValue": "OK",
+          "source": "WMI:Win32_SoundDevice",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Audio.Realtek High Definition Audio",
+          "displayValue": "OK",
+          "source": "WMI:Win32_SoundDevice",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Camera.HP True Vision FHD Camera",
+          "displayValue": "OK",
+          "source": "WMI:Win32_PnPEntity",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Camera.HP Smart Tank 710-720 series [F3DA34]",
+          "displayValue": "OK",
+          "source": "WMI:Win32_PnPEntity",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Camera.Camera DFU Device",
+          "displayValue": "OK",
+          "source": "WMI:Win32_PnPEntity",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Keyboard.Logitech USB Input Device",
+          "displayValue": "OK",
+          "source": "WMI:Win32_Keyboard",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Keyboard.USB Input Device",
+          "displayValue": "OK",
+          "source": "WMI:Win32_Keyboard",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Keyboard.Standard PS/2 Keyboard",
+          "displayValue": "OK",
+          "source": "WMI:Win32_Keyboard",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Pointing.Synaptics PrecisionTouchpad Filter Driver",
+          "displayValue": "OK",
+          "source": "WMI:Win32_PointingDevice",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Pointing.HID-Compliant Mouse",
+          "displayValue": "OK",
+          "source": "WMI:Win32_PointingDevice",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Pointing.HID-compliant mouse",
+          "displayValue": "OK",
+          "source": "WMI:Win32_PointingDevice",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Pointing.HID-compliant mouse",
+          "displayValue": "OK",
+          "source": "WMI:Win32_PointingDevice",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Pointing.USB Input Device",
+          "displayValue": "OK",
+          "source": "WMI:Win32_PointingDevice",
+          "availability": "MEASURED"
+        }
+      ],
+      "ruleVersion": "0.1",
+      "recordedAt": "2026-12-14T07:00:53.221455+00:00"
+    },
+    {
+      "testId": "BATTERY",
+      "title": "Battery",
+      "requirementId": "FR-015",
+      "mode": "AUTOMATIC",
+      "status": "WARNING",
+      "source": "WindowsBatteryApi",
+      "measurements": [
+        {
+          "name": "BatteryCount",
+          "numericValue": 1,
+          "unit": "count",
+          "source": "WindowsBatteryApi",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "DesignCapacityMWh",
+          "numericValue": 70070,
+          "unit": "mWh",
+          "source": "WindowsBatteryApi",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "FullChargeCapacityMWh",
+          "numericValue": 54940,
+          "unit": "mWh",
+          "source": "WindowsBatteryApi",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "RemainingCapacityMWh",
+          "numericValue": 54940,
+          "unit": "mWh",
+          "source": "WindowsBatteryApi",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "HealthPercent",
+          "numericValue": 78.40730697873555,
+          "unit": "%",
+          "source": "WindowsBatteryApi",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "ChargePercent",
+          "numericValue": 100,
+          "unit": "%",
+          "source": "WindowsBatteryApi",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "CycleCount",
+          "source": "WindowsBatteryApi",
+          "availability": "UNAVAILABLE",
+          "reasonCode": "SENSOR_NOT_EXPOSED"
+        },
+        {
+          "name": "PowerSource",
+          "displayValue": "Discharging",
+          "source": "WindowsBatteryApi",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "VoltageMv",
+          "numericValue": 16979,
+          "unit": "mV",
+          "source": "WindowsBatteryApi",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "RateMw",
+          "numericValue": 0,
+          "unit": "mW",
+          "source": "WindowsBatteryApi",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "AcLineStatus",
+          "displayValue": "AC connected",
+          "source": "GetSystemPowerStatus",
+          "availability": "MEASURED"
+        }
+      ],
+      "notes": "The battery driver reports AC disconnected while Windows reports AC connected. Confirm the charger state with the guided charger test. Battery health 78.4% is below the warning threshold.",
+      "reasonCode": "INCONSISTENT_PROVIDER_DATA",
+      "ruleVersion": "0.1",
+      "recordedAt": "2026-12-14T07:00:52.5600807+00:00"
+    },
+    {
+      "testId": "COOLING",
+      "title": "Cooling",
+      "requirementId": "FR-016",
+      "mode": "AUTOMATIC",
+      "status": "PASS",
+      "source": "WMI:Win32_TemperatureProbe",
+      "measurements": [
+        {
+          "name": "TemperatureProbeCount",
+          "numericValue": 4,
+          "unit": "count",
+          "source": "WMI:Win32_TemperatureProbe",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "FanCount",
+          "numericValue": 1,
+          "unit": "count",
+          "source": "WMI:Win32_Fan",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Probe0.Name",
+          "displayValue": "Numeric Sensor",
+          "source": "WMI:Win32_TemperatureProbe",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Probe0.Status",
+          "displayValue": "Unknown",
+          "source": "WMI:Win32_TemperatureProbe",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Probe1.Name",
+          "displayValue": "Numeric Sensor",
+          "source": "WMI:Win32_TemperatureProbe",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Probe1.Status",
+          "displayValue": "Unknown",
+          "source": "WMI:Win32_TemperatureProbe",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Probe2.Name",
+          "displayValue": "Numeric Sensor",
+          "source": "WMI:Win32_TemperatureProbe",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Probe2.Status",
+          "displayValue": "Unknown",
+          "source": "WMI:Win32_TemperatureProbe",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Probe3.Name",
+          "displayValue": "Numeric Sensor",
+          "source": "WMI:Win32_TemperatureProbe",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Probe3.Status",
+          "displayValue": "Unknown",
+          "source": "WMI:Win32_TemperatureProbe",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Name",
+          "displayValue": "Cooling Device",
+          "source": "WMI:Win32_Fan",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "DesiredSpeedRpm",
+          "source": "WMI:Win32_Fan",
+          "availability": "UNAVAILABLE",
+          "reasonCode": "SENSOR_NOT_EXPOSED"
+        },
+        {
+          "name": "Status",
+          "displayValue": "OK",
+          "source": "WMI:Win32_Fan",
+          "availability": "MEASURED"
+        }
+      ],
+      "ruleVersion": "0.1",
+      "recordedAt": "2026-12-14T07:00:52.5744175+00:00"
+    },
+    {
+      "testId": "CPU",
+      "title": "CPU",
+      "requirementId": "FR-011",
+      "mode": "AUTOMATIC",
+      "status": "PASS",
+      "source": "WMI:Win32_Processor",
+      "measurements": [
+        {
+          "name": "Name",
+          "displayValue": "AMD Ryzen 7 8845HS w/ Radeon 780M Graphics",
+          "source": "WMI:Win32_Processor",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Cores",
+          "numericValue": 8,
+          "unit": "count",
+          "source": "WMI:Win32_Processor",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "LogicalProcessors",
+          "numericValue": 16,
+          "unit": "count",
+          "source": "WMI:Win32_Processor",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "MaxClockMhz",
+          "numericValue": 3801,
+          "unit": "MHz",
+          "source": "WMI:Win32_Processor",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "CurrentClockMhz",
+          "numericValue": 3801,
+          "unit": "MHz",
+          "source": "WMI:Win32_Processor",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "LoadPercent",
+          "numericValue": 43,
+          "unit": "%",
+          "source": "WMI:Win32_Processor",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Status",
+          "displayValue": "OK",
+          "source": "WMI:Win32_Processor",
+          "availability": "MEASURED"
+        }
+      ],
+      "ruleVersion": "0.1",
+      "recordedAt": "2026-12-14T07:00:52.4275281+00:00"
+    },
+    {
+      "testId": "DEVICES_AND_DRIVERS",
+      "title": "Devices \u0026 drivers",
+      "requirementId": "FR-018",
+      "mode": "AUTOMATIC",
+      "status": "WARNING",
+      "source": "WMI:Win32_PnPEntity",
+      "measurements": [
+        {
+          "name": "PnpDeviceCount",
+          "numericValue": 247,
+          "unit": "count",
+          "source": "WMI:Win32_PnPEntity",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "ProblemDeviceCount",
+          "numericValue": 1,
+          "unit": "count",
+          "source": "WMI:Win32_PnPEntity",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Problem.Parsec Virtual Display Adapter",
+          "displayValue": "Code 22: device is disabled",
+          "source": "WMI:Win32_PnPEntity",
+          "availability": "MEASURED"
+        }
+      ],
+      "notes": "1 device(s) reported a config manager error code.",
+      "ruleVersion": "0.1",
+      "recordedAt": "2026-12-14T07:00:52.9882631+00:00"
+    },
+    {
+      "testId": "DISPLAY",
+      "title": "Display",
+      "requirementId": "FR-017",
+      "mode": "AUTOMATIC",
+      "status": "PASS",
+      "source": "WMI:Win32_VideoController",
+      "measurements": [
+        {
+          "name": "DesktopMonitorCount",
+          "numericValue": 3,
+          "unit": "count",
+          "source": "WMI:Win32_DesktopMonitor",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Monitor.Name",
+          "displayValue": "Default Monitor",
+          "source": "WMI:Win32_DesktopMonitor",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Monitor.DeviceId",
+          "displayValue": "DesktopMonitor1",
+          "source": "WMI:Win32_DesktopMonitor",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Monitor.Name",
+          "displayValue": "Generic PnP Monitor",
+          "source": "WMI:Win32_DesktopMonitor",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Monitor.DeviceId",
+          "displayValue": "DesktopMonitor2",
+          "source": "WMI:Win32_DesktopMonitor",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Monitor.Name",
+          "displayValue": "Generic PnP Monitor",
+          "source": "WMI:Win32_DesktopMonitor",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Monitor.DeviceId",
+          "displayValue": "DesktopMonitor3",
+          "source": "WMI:Win32_DesktopMonitor",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Display0.Adapter",
+          "displayValue": "Parsec Virtual Display Adapter",
+          "source": "WMI:Win32_VideoController",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Display1.CurrentMode",
+          "displayValue": "2560x1440",
+          "source": "WMI:Win32_VideoController",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Display1.CurrentRefreshHz",
+          "numericValue": 60,
+          "unit": "Hz",
+          "source": "WMI:Win32_VideoController",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Display1.Adapter",
+          "displayValue": "AMD Radeon(TM) Graphics",
+          "source": "WMI:Win32_VideoController",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Display2.CurrentMode",
+          "displayValue": "1920x1080",
+          "source": "WMI:Win32_VideoController",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Display2.CurrentRefreshHz",
+          "numericValue": 165,
+          "unit": "Hz",
+          "source": "WMI:Win32_VideoController",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Display2.Adapter",
+          "displayValue": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "source": "WMI:Win32_VideoController",
+          "availability": "MEASURED"
+        }
+      ],
+      "ruleVersion": "0.1",
+      "recordedAt": "2026-12-14T07:00:52.6261623+00:00"
+    },
+    {
+      "testId": "GPU",
+      "title": "GPU",
+      "requirementId": "FR-012",
+      "mode": "AUTOMATIC",
+      "status": "PASS",
+      "source": "WMI:Win32_VideoController",
+      "measurements": [
+        {
+          "name": "Gpu0.Name",
+          "displayValue": "Parsec Virtual Display Adapter",
+          "source": "WMI:Win32_VideoController",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Gpu0.DriverVersion",
+          "displayValue": "0.45.0.0",
+          "source": "WMI:Win32_VideoController",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Gpu0.DriverDate",
+          "displayValue": "20240125000000.000000-000",
+          "source": "WMI:Win32_VideoController",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Gpu0.AdapterRamBytes",
+          "source": "WMI:Win32_VideoController",
+          "availability": "UNAVAILABLE",
+          "reasonCode": "SENSOR_NOT_EXPOSED"
+        },
+        {
+          "name": "Gpu0.Status",
+          "displayValue": "Error",
+          "source": "WMI:Win32_VideoController",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Gpu1.Name",
+          "displayValue": "AMD Radeon(TM) Graphics",
+          "source": "WMI:Win32_VideoController",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Gpu1.DriverVersion",
+          "displayValue": "32.0.32029.2010",
+          "source": "WMI:Win32_VideoController",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Gpu1.DriverDate",
+          "displayValue": "20261118000000.000000-000",
+          "source": "WMI:Win32_VideoController",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Gpu1.AdapterRamBytes",
+          "numericValue": 536870912,
+          "unit": "bytes",
+          "source": "WMI:Win32_VideoController",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Gpu1.Status",
+          "displayValue": "OK",
+          "source": "WMI:Win32_VideoController",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Gpu2.Name",
+          "displayValue": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "source": "WMI:Win32_VideoController",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Gpu2.DriverVersion",
+          "displayValue": "32.0.16.1091",
+          "source": "WMI:Win32_VideoController",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Gpu2.DriverDate",
+          "displayValue": "20260729000000.000000-000",
+          "source": "WMI:Win32_VideoController",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Gpu2.AdapterRamBytes",
+          "numericValue": 4293918720,
+          "unit": "bytes",
+          "source": "WMI:Win32_VideoController",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Gpu2.Status",
+          "displayValue": "OK",
+          "source": "WMI:Win32_VideoController",
+          "availability": "MEASURED"
+        }
+      ],
+      "ruleVersion": "0.1",
+      "recordedAt": "2026-12-14T07:00:52.4555738+00:00"
+    },
+    {
+      "testId": "MEMORY",
+      "title": "Memory",
+      "requirementId": "FR-013",
+      "mode": "AUTOMATIC",
+      "status": "PASS",
+      "source": "WMI:Win32_PhysicalMemory",
+      "measurements": [
+        {
+          "name": "TotalPhysicalMemoryBytes",
+          "numericValue": 33620348928,
+          "unit": "bytes",
+          "source": "WMI:Win32_ComputerSystem",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "FreePhysicalMemoryBytes",
+          "numericValue": 3737370624,
+          "unit": "bytes",
+          "source": "WMI:Win32_OperatingSystem",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "TotalVisibleMemoryBytes",
+          "numericValue": 33620348928,
+          "unit": "bytes",
+          "source": "WMI:Win32_OperatingSystem",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "ModuleCount",
+          "numericValue": 2,
+          "unit": "count",
+          "source": "WMI:Win32_PhysicalMemory",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Module0.BankLabel",
+          "displayValue": "P0 CHANNEL A",
+          "source": "WMI:Win32_PhysicalMemory",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Module0.DeviceLocator",
+          "displayValue": "Bottom - Slot 1 (top)",
+          "source": "WMI:Win32_PhysicalMemory",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Module0.Manufacturer",
+          "displayValue": "Samsung",
+          "source": "WMI:Win32_PhysicalMemory",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Module0.PartNumber",
+          "displayValue": "M425R2GA3EB0-CWMOL",
+          "source": "WMI:Win32_PhysicalMemory",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Module0.CapacityBytes",
+          "numericValue": 17179869184,
+          "unit": "bytes",
+          "source": "WMI:Win32_PhysicalMemory",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Module0.SpeedMhz",
+          "numericValue": 5600,
+          "unit": "MHz",
+          "source": "WMI:Win32_PhysicalMemory",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Module0.ConfiguredClockSpeedMhz",
+          "numericValue": 5600,
+          "unit": "MHz",
+          "source": "WMI:Win32_PhysicalMemory",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Module0.FormFactor",
+          "numericValue": 12,
+          "source": "WMI:Win32_PhysicalMemory",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Module1.BankLabel",
+          "displayValue": "P0 CHANNEL B",
+          "source": "WMI:Win32_PhysicalMemory",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Module1.DeviceLocator",
+          "displayValue": "Bottom - Slot 2 (under)",
+          "source": "WMI:Win32_PhysicalMemory",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Module1.Manufacturer",
+          "displayValue": "Samsung",
+          "source": "WMI:Win32_PhysicalMemory",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Module1.PartNumber",
+          "displayValue": "M425R2GA3EB0-CWMOL",
+          "source": "WMI:Win32_PhysicalMemory",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Module1.CapacityBytes",
+          "numericValue": 17179869184,
+          "unit": "bytes",
+          "source": "WMI:Win32_PhysicalMemory",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Module1.SpeedMhz",
+          "numericValue": 5600,
+          "unit": "MHz",
+          "source": "WMI:Win32_PhysicalMemory",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Module1.ConfiguredClockSpeedMhz",
+          "numericValue": 5600,
+          "unit": "MHz",
+          "source": "WMI:Win32_PhysicalMemory",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Module1.FormFactor",
+          "numericValue": 12,
+          "source": "WMI:Win32_PhysicalMemory",
+          "availability": "MEASURED"
+        }
+      ],
+      "ruleVersion": "0.1",
+      "recordedAt": "2026-12-14T07:00:52.4796363+00:00"
+    },
+    {
+      "testId": "NETWORK",
+      "title": "Network adapters",
+      "requirementId": "FR-020",
+      "mode": "AUTOMATIC",
+      "status": "PASS",
+      "source": "WMI:Win32_NetworkAdapter",
+      "measurements": [
+        {
+          "name": "PhysicalAdapterCount",
+          "numericValue": 6,
+          "unit": "count",
+          "source": "WMI:Win32_NetworkAdapter",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "WifiAdapterCount",
+          "numericValue": 2,
+          "unit": "count",
+          "source": "WMI:Win32_NetworkAdapter",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "EthernetAdapterCount",
+          "numericValue": 3,
+          "unit": "count",
+          "source": "WMI:Win32_NetworkAdapter",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "BluetoothAdapterCount",
+          "numericValue": 0,
+          "unit": "count",
+          "source": "WMI:Win32_NetworkAdapter",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "ConnectedAdapterCount",
+          "numericValue": 5,
+          "unit": "count",
+          "source": "WMI:Win32_NetworkAdapter",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Adapter.Realtek Gaming GbE Family Controller",
+          "displayValue": "Media disconnected",
+          "source": "WMI:Win32_NetworkAdapter",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Adapter.MediaTek Wi-Fi 6E MT7922 (RZ616) 160MHz PCIe Adapter",
+          "displayValue": "Connected",
+          "source": "WMI:Win32_NetworkAdapter",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Adapter.Microsoft Wi-Fi Direct Virtual Adapter #2",
+          "displayValue": "Connected",
+          "source": "WMI:Win32_NetworkAdapter",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Adapter.TAP-Windows Adapter V9 for OpenVPN Connect",
+          "displayValue": "Connected",
+          "source": "WMI:Win32_NetworkAdapter",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Adapter.OpenVPN Data Channel Offload",
+          "displayValue": "Media disconnected",
+          "source": "WMI:Win32_NetworkAdapter",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Adapter.TAP-Windows Adapter V9",
+          "displayValue": "Disconnected",
+          "source": "WMI:Win32_NetworkAdapter",
+          "availability": "MEASURED"
+        }
+      ],
+      "ruleVersion": "0.1",
+      "recordedAt": "2026-12-14T07:00:53.4556367+00:00"
+    },
+    {
+      "testId": "SECURITY_STATUS",
+      "title": "Security status",
+      "requirementId": "FR-022",
+      "mode": "AUTOMATIC",
+      "status": "WARNING",
+      "source": "WMI:SecurityCenter2 / Win32_Service",
+      "measurements": [
+        {
+          "name": "AntivirusCount",
+          "numericValue": 1,
+          "unit": "count",
+          "source": "SecurityCenter2",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Antivirus.Windows Defender",
+          "displayValue": "Disabled",
+          "source": "SecurityCenter2",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "FirewallService.BFE",
+          "displayValue": "Running",
+          "source": "WMI:Win32_Service",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "FirewallService.mpssvc",
+          "displayValue": "Running",
+          "source": "WMI:Win32_Service",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "FirewallService.SharedAccess",
+          "displayValue": "Running",
+          "source": "WMI:Win32_Service",
+          "availability": "MEASURED"
+        }
+      ],
+      "notes": "Antivirus \u0027Windows Defender\u0027 does not report as enabled.",
+      "ruleVersion": "0.1",
+      "recordedAt": "2026-12-14T07:00:54.7193047+00:00"
+    },
+    {
+      "testId": "STORAGE",
+      "title": "Storage",
+      "requirementId": "FR-014",
+      "mode": "AUTOMATIC",
+      "status": "PASS",
+      "source": "WMI:Win32_DiskDrive",
+      "measurements": [
+        {
+          "name": "PhysicalDiskCount",
+          "numericValue": 1,
+          "unit": "count",
+          "source": "WMI:Win32_DiskDrive",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Model",
+          "displayValue": "SAMSUNG MZVL81T0HELB-00BH1",
+          "source": "WMI:Win32_DiskDrive",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Serial",
+          "displayValue": "0025_384B_41C5_A77E.",
+          "source": "WMI:Win32_DiskDrive",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "InterfaceType",
+          "displayValue": "SCSI",
+          "source": "WMI:Win32_DiskDrive",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "MediaType",
+          "displayValue": "Fixed hard disk media",
+          "source": "WMI:Win32_DiskDrive",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "SizeBytes",
+          "numericValue": 1024203640320,
+          "unit": "bytes",
+          "source": "WMI:Win32_DiskDrive",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Status",
+          "displayValue": "OK",
+          "source": "WMI:Win32_DiskDrive",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "FirmwareRevision",
+          "displayValue": "HPS3NKXM",
+          "source": "WMI:Win32_DiskDrive",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "VolumeC.Name",
+          "displayValue": "Windows",
+          "source": "WMI:Win32_LogicalDisk",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "VolumeC.SizeBytes",
+          "numericValue": 1022882738176,
+          "unit": "bytes",
+          "source": "WMI:Win32_LogicalDisk",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "VolumeC.FreeBytes",
+          "numericValue": 287805644800,
+          "unit": "bytes",
+          "source": "WMI:Win32_LogicalDisk",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "VolumeC.FreePercent",
+          "numericValue": 28.136719299146034,
+          "unit": "%",
+          "source": "WMI:Win32_LogicalDisk",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "ReliabilityCounters",
+          "source": "MSFT_StorageReliabilityCounter",
+          "availability": "UNAVAILABLE",
+          "reasonCode": "PROVIDER_UNAVAILABLE"
+        }
+      ],
+      "ruleVersion": "0.1",
+      "recordedAt": "2026-12-14T07:00:52.5304214+00:00"
+    },
+    {
+      "testId": "SYSTEM_INVENTORY",
+      "title": "System inventory",
+      "requirementId": "FR-010",
+      "mode": "AUTOMATIC",
+      "status": "PASS",
+      "source": "WMI",
+      "measurements": [
+        {
+          "name": "Manufacturer",
+          "displayValue": "HP",
+          "source": "WMI:Win32_ComputerSystem",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "Model",
+          "displayValue": "Victus by HP Gaming Laptop 16-s1xxx",
+          "source": "WMI:Win32_ComputerSystem",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "SerialNumber",
+          "displayValue": "CND51103M7",
+          "source": "WMI:Win32_BIOS",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "SystemUuid",
+          "displayValue": "5cfdff0e-fd73-11ef-a4f8-10b67610b1d6",
+          "source": "SMBIOS",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "BiosVersion",
+          "displayValue": "F.15",
+          "source": "WMI:Win32_BIOS",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "BiosReleaseDate",
+          "displayValue": "20250326000000.000000\u002B000",
+          "source": "WMI:Win32_BIOS",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "MachineName",
+          "displayValue": "LAPTOP-TTT",
+          "source": "Environment",
+          "availability": "MEASURED"
+        }
+      ],
+      "ruleVersion": "0.1",
+      "recordedAt": "2026-12-14T07:00:51.3680902+00:00"
+    },
+    {
+      "testId": "WINDOWS_HEALTH",
+      "title": "Windows health",
+      "requirementId": "FR-021",
+      "mode": "AUTOMATIC",
+      "status": "WARNING",
+      "source": "WMI:SoftwareLicensingProduct / EventLog:System",
+      "measurements": [
+        {
+          "name": "Activation.Windows(R), CoreSingleLanguage edition",
+          "displayValue": "Licensed",
+          "source": "SoftwareLicensingProduct",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "KernelPower41Count",
+          "numericValue": 1,
+          "unit": "count",
+          "source": "EventLog:System",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "BugCheck1001Count",
+          "numericValue": 0,
+          "unit": "count",
+          "source": "EventLog:System",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "UnexpectedShutdown6008Count",
+          "numericValue": 1,
+          "unit": "count",
+          "source": "EventLog:System",
+          "availability": "MEASURED"
+        },
+        {
+          "name": "AppCrash1000Count",
+          "numericValue": 0,
+          "unit": "count",
+          "source": "EventLog:System",
+          "availability": "MEASURED"
+        }
+      ],
+      "notes": "Unexpected shutdown or bugcheck events were found in the last 90 days.",
+      "ruleVersion": "0.1",
+      "recordedAt": "2026-12-14T07:00:54.3621777+00:00"
+    }
+  ],
+  "operator": {}
+}
