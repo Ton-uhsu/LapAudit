@@ -9,7 +9,7 @@ namespace LapAudit.Probe;
 /// <summary>
 /// Headless harness for roadmap steps 1–3: run the real automatic scan and write both report
 /// files. Used to compare readings against <c>powercfg /batteryreport</c> and Windows
-/// reference tools on a physical machine before the WPF shell exists.
+/// reference tools on a physical machine without opening the WPF shell.
 /// </summary>
 internal static class Program
 {
@@ -57,21 +57,7 @@ internal static class Program
             RuleVersion = rules.Version,
         });
 
-        var modules = new IScanModule[]
-        {
-            new CpuScanModule(rules),
-            new GpuScanModule(rules),
-            new MemoryScanModule(rules),
-            new StorageScanModule(rules),
-            new BatteryScanModule(rules),
-            new CoolingScanModule(rules),
-            new DisplayScanModule(rules),
-            new DevicesScanModule(rules),
-            new InputAudioScanModule(rules),
-            new NetworkScanModule(rules),
-            new WindowsHealthScanModule(rules),
-            new SecurityScanModule(rules),
-        };
+        var modules = WindowsScan.CreateModules(rules);
 
         var runner = new ScanRunner(modules, rules);
         var progress = new Progress<ScanProgress>(p =>

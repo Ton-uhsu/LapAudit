@@ -137,6 +137,7 @@ footer { color:var(--muted); font-size:12px; margin-top:24px; }
         AppendField(builder, "Technician", report.Operator.TechnicianId);
         AppendField(builder, "Asset tag", report.Operator.AssetTag);
         AppendField(builder, "Location", report.Operator.Location);
+        AppendField(builder, "Notes", report.Operator.Notes);
         AppendField(builder, "Started", report.StartedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss"));
         AppendField(builder, "Finished", report.FinishedAt?.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss"));
         builder.Append("</div></div>");
@@ -190,6 +191,8 @@ footer { color:var(--muted); font-size:12px; margin-top:24px; }
                 builder.Append(" &middot; rules ").Append(H(result.RuleVersion));
             }
 
+            builder.Append("<br>").Append(H(result.Source)).Append(" &middot; ")
+                .Append(H(result.RecordedAt.ToString("yyyy-MM-dd HH:mm:ss zzz")));
             builder.Append("</div></td><td>");
 
             foreach (var measurement in result.Measurements)
@@ -197,6 +200,8 @@ footer { color:var(--muted); font-size:12px; margin-top:24px; }
                 builder.Append("<div class=\"measure\">");
                 builder.Append("<span class=\"label\" style=\"display:inline;font-size:11px\">").Append(H(measurement.Name)).Append("</span>");
                 builder.Append(": ").Append(H(FormatMeasurement(measurement)));
+                if (!string.IsNullOrEmpty(measurement.Source))
+                    builder.Append(" · ").Append(H(measurement.Source));
                 builder.Append("</div>");
             }
 

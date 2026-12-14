@@ -38,9 +38,9 @@ public static class VerdictCalculator
             return (OverallVerdict.Failed, reasons);
         }
 
-        var missingRequired = notCovered
-            .Where(r => rules.RequiredTestIds.Contains(r.TestId))
-            .Select(r => r.TestId)
+        var missingRequired = rules.RequiredTestIds
+            .Except(list.Select(r => r.TestId))
+            .Union(notCovered.Select(r => r.TestId).Where(rules.RequiredTestIds.Contains))
             .ToList();
 
         if (missingRequired.Count > 0)

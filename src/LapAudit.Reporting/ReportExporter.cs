@@ -63,75 +63,47 @@ public sealed class ReportExporter
         var deviceFolder = Path.Combine(fullRoot, ReportsFolderName, report.Device.ReportFolderName);
         var sessionFolder = Path.Combine(deviceFolder, Core.ReportPathBuilder.BuildSessionFolderName(report.StartedAt, report.SessionId));
 
+        // Publish both files as one directory. A concurrent export cannot replace the winner.
+        var staging = Path.Combine(deviceFolder, $".{Guid.NewGuid():N}{TempSuffix}");
         try
         {
-            Directory.CreateDirectory(sessionFolder);
-        }
-        catch (UnauthorizedAccessException ex)
-        {
-            return new ExportOutcome(false, null, null, null, ReasonCodes.AccessDenied, ex.Message);
-        }
-        catch (IOException ex)
-        {
-            return new ExportOutcome(false, null, null, null, ReasonCodes.UnexpectedFailure, ex.Message);
-        }
-
-        if (Directory.EnumerateFileSystemEntries(sessionFolder).Any())
-        {
-            return new ExportOutcome(false, sessionFolder, null, null, ReasonCodes.InvalidData,
-                "A report for this session already exists; refusing to overwrite it.");
-        }
-
-        var jsonPath = Path.Combine(sessionFolder, JsonFileName);
-        var htmlPath = Path.Combine(sessionFolder, HtmlFileName);
-
-        try
-        {
-            WriteAtomically(jsonPath, ReportJsonContext.SerializeReport(report));
-            WriteAtomically(htmlPath, _htmlRenderer.Render(report));
-        }
-        catch (UnauthorizedAccessException ex)
-        {
-            TryRemove(sessionFolder);
-            return new ExportOutcome(false, null, null, null, ReasonCodes.AccessDenied, ex.Message);
-        }
-        catch (IOException ex)
-        {
-            TryRemove(sessionFolder);
-            return new ExportOutcome(false, null, null, null, ReasonCodes.UnexpectedFailure, ex.Message);
-        }
-
-        return new ExportOutcome(true, sessionFolder, jsonPath, htmlPath, null, null);
-    }
-
-    private static void WriteAtomically(string path, string content)
-    {
-        var tempPath = path + TempSuffix;
-        File.WriteAllText(tempPath, content);
-
-        if (File.Exists(path))
-        {
-            File.Delete(path);
-        }
-
-        File.Move(tempPath, path);
-    }
-
-    private static void TryRemove(string directory)
-    {
-        try
-        {
-            if (Directory.Exists(directory) && !Directory.EnumerateFileSystemEntries(directory).Any())
+            if (Directory.Exists(sessionFolder))
             {
-                Directory.Delete(directory);
+                return new ExportOutcome(false, sessionFolder, null, null, ReasonCodes.InvalidData,
+                    "A report for this session already exists.");
             }
+
+            var html = _htmlRenderer.Render(report);
+            var json = ReportJsonContext.SerializeReport(report);
+            var bytes = (long)System.Text.Encoding.UTF8.GetByteCount(html) + System.Text.Encoding.UTF8.GetByteCount(json);
+            var drive = Path.GetPathRoot(fullRoot);
+            if (drive is { Length: 3 } && new DriveInfo(drive).AvailableFreeSpace < bytes)
+            {
+                return new ExportOutcome(false, null, null, null, ReasonCodes.ProviderUnavailable, "Insufficient space.");
+            }
+
+            Directory.CreateDirectory(staging);
+            File.WriteAllText(Path.Combine(staging, JsonFileName), json);
+            File.WriteAllText(Path.Combine(staging, HtmlFileName), html);
+            Directory.Move(staging, sessionFolder);
+            return new ExportOutcome(true, sessionFolder, Path.Combine(sessionFolder, JsonFileName),
+                Path.Combine(sessionFolder, HtmlFileName), null, null);
         }
-        catch (IOException)
+        catch (Exception ex) when (ex is UnauthorizedAccessException or IOException or ArgumentException)
         {
-            // Cleanup is best-effort; the caller already has a failure to report.
-        }
-        catch (UnauthorizedAccessException)
-        {
+            try
+            {
+                File.Delete(Path.Combine(staging, JsonFileName));
+                File.Delete(Path.Combine(staging, HtmlFileName));
+                Directory.Delete(staging);
+            }
+            catch (Exception cleanup) when (cleanup is UnauthorizedAccessException or IOException or ArgumentException)
+            {
+                // The drive may already be disconnected. An unpublished partial folder is safe to ignore.
+            }
+
+            return new ExportOutcome(false, null, null, null,
+                ex is UnauthorizedAccessException ? ReasonCodes.AccessDenied : ReasonCodes.UnexpectedFailure, ex.Message);
         }
     }
 }

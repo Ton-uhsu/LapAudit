@@ -14,6 +14,20 @@ public class ReportExporterTests : IDisposable
         Directory.CreateDirectory(_root);
     }
 
+    [Fact]
+    public void InterruptedRenderCanRetryWithoutPartialReport()
+    {
+        var report = CreateReport("retry", DateTimeOffset.Now);
+        Assert.False(new ReportExporter(new FailedRenderer()).Export(report, _root).Success);
+        Assert.Empty(Directory.GetFiles(_root, "*", SearchOption.AllDirectories));
+        Assert.True(new ReportExporter().Export(report, _root).Success);
+    }
+
+    private sealed class FailedRenderer : IReportRenderer
+    {
+        public string Render(InspectionReport report) => throw new IOException("Simulated I/O failure");
+    }
+
     public void Dispose()
     {
         try

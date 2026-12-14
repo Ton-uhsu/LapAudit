@@ -2,7 +2,11 @@
 
 **Draft** อิงข้อ 10–11 ของต้นฉบับ แบบนี้เสนอให้แอป Windows ทำงานในเครื่องและส่งออกรายงานลง USB ได้โดยไม่ต้องติดต่อเซิร์ฟเวอร์ ดู [ข้อกำหนด](01-requirements.md) และ [เหตุผลที่เสนอ WPF กับ .NET](decisions/ADR-001-windows-stack.md)
 
-## เส้นทางข้อมูล
+## เส้นทางที่รันได้ในปัจจุบัน
+
+`LapAudit.App` (WPF) และ `LapAudit.Probe` ใช้ WindowsScan ชุดเดียวกัน ตัว Probe เริ่ม session อ่านข้อมูลเครื่องและเรียก `ScanRunner` เพื่อสแกนผ่านโมดูล Windows จากนั้นสรุปผลและส่งออก HTML กับ JSON หรือแสดง JSON ทาง console เมื่อใช้ `--dry-run` ดู [คำสั่งใช้งาน](../README.md)
+
+## เส้นทาง WPF ในชุดทดลอง 0.2.0
 
 ผู้ตรวจเปิดแอปเอง ตัวควบคุมเริ่ม session และสั่งสแกน จากนั้นรวมค่าที่อ่านได้กับผลที่ผู้ตรวจยืนยัน โดยเก็บที่มาของแต่ละผลแยกกัน ผู้ตรวจย้อนทดสอบซ้ำได้ก่อนบันทึก
 
@@ -39,11 +43,11 @@ Each module should expose capability detection, required permissions, cancellati
 - เมื่อปลายทางเขียนไม่ได้ ให้แจ้งผู้ตรวจและรักษาผลไว้ในหน่วยความจำหากทำได้ ดู [การจัดชุดและปลายทางรายงาน](guides/portable-release.md)
 - ก่อนใช้ provider ที่ต้องเพิ่มสิทธิ์ ให้ตรวจการทำงานด้วยบัญชีปกติและกรณีผู้ใช้ปฏิเสธ ดู [ความเสี่ยงและการทดสอบ](guides/validation.md)
 
-## 11. Draft project structure
+## 11. โครงสร้างปัจจุบัน
 
 ```text
 LapAudit/
-├── LapAudit.sln
+├── LapAudit.slnx
 ├── src/
 │   ├── LapAudit.App/
 │   ├── LapAudit.Core/
@@ -52,18 +56,11 @@ LapAudit/
 │   ├── LapAudit.Windows/
 │   ├── LapAudit.Hardware/
 │   └── LapAudit.Reporting/
-├── tests/
-│   ├── LapAudit.UnitTests/
-│   ├── LapAudit.IntegrationTests/
-│   └── LapAudit.UITests/
-├── assets/
-│   ├── audio/
-│   └── display-patterns/
-├── tools/
-├── docs/
-└── .github/workflows/
+├── tests/LapAudit.UnitTests/
+├── tests/LapAudit.UITests/
+└── tools/LapAudit.Probe/
 ```
 
-ไม่จำเป็นต้องสร้างทุก project ตั้งแต่วันแรก ทำ vertical slice ก่อนแล้วจึงแยกตาม responsibility เมื่อมีความจำเป็นจริง
+`LapAudit.Hardware` ยังเป็นโครงสำหรับ provider เพิ่มเติม ส่วน UITests เป็นโปรแกรมทดสอบหน้าจอที่ต้องสั่งรันแยก ดู [README](../README.md)
 
 [สารบัญ](00-documentation-index.md) · [ลำดับงาน](02-project-roadmap.md)

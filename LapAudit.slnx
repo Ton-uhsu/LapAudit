@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/LapAudit.App/LapAudit.App.csproj" />
     <Project Path="src/LapAudit.Contracts/LapAudit.Contracts.csproj" />
     <Project Path="src/LapAudit.Core/LapAudit.Core.csproj" />
     <Project Path="src/LapAudit.Diagnostics/LapAudit.Diagnostics.csproj" />
@@ -8,6 +9,7 @@
     <Project Path="src/LapAudit.Windows/LapAudit.Windows.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/LapAudit.UITests/LapAudit.UITests.csproj" />
     <Project Path="tests/LapAudit.UnitTests/LapAudit.UnitTests.csproj" />
   </Folder>
   <Folder Name="/tools/">

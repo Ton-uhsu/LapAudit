@@ -2,6 +2,10 @@
 
 **Draft · ข้อ 12** เชื่อมกับ [FR-070 ถึง FR-076](../01-requirements.md) ผู้ตรวจอ่าน HTML แบบออฟไลน์ ส่วน JSON เก็บข้อมูลสำหรับประมวลผลต่อ ดู [โครงสร้างโฟลเดอร์รายงาน](../guides/portable-release.md)
 
+## ชุดทดสอบ 0.2.0
+
+ข้อมูลที่ส่งออกจริงใช้ [InspectionReport](../../src/LapAudit.Contracts/InspectionReport.cs) และ [Measurement](../../src/LapAudit.Contracts/Measurement.cs) โดย measurements เป็นรายการของชื่อ ค่า หน่วย แหล่งข้อมูลและสถานะการอ่าน ตัวอย่างข้อ 12 ด้านล่างเป็นร่างเริ่มต้น กฎ 0.2 ตรวจทั้งรายการบังคับที่หายไปและรายการที่ไม่มีผลสรุป ผลที่ยังไม่ครบเป็น INCOMPLETE เว้นแต่พบ FAIL หรือ ERROR ซึ่งให้ FAILED ก่อน
+
 ## การตีความผล
 
 | กรณี | สถานะ |

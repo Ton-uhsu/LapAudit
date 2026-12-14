@@ -47,10 +47,14 @@ public sealed class ScanRunner
             progress?.Report(new ScanProgress(completed, _modules.Count, module.ModuleId, module.ModuleId));
 
             var startedAt = DateTimeOffset.UtcNow;
-            var capability = await DetectCapabilitySafelyAsync(module, cancellationToken).ConfigureAwait(false);
+            var capability = await DetectCapabilitySafelyAsync(module, timeout, cancellationToken).ConfigureAwait(false);
 
             InspectionResult result;
-            if (capability.Status == CapabilityStatus.Unavailable)
+            if (capability.ReasonCode == ReasonCodes.Timeout)
+            {
+                result = Failure(module, ResultStatus.Error, ReasonCodes.Timeout, "Capability check timed out.");
+            }
+            else if (capability.Status == CapabilityStatus.Unavailable)
             {
                 result = new InspectionResult
                 {
@@ -84,11 +88,13 @@ public sealed class ScanRunner
 
     private static async Task<CapabilityRecord> DetectCapabilitySafelyAsync(
         IScanModule module,
+        TimeSpan timeout,
         CancellationToken cancellationToken)
     {
         try
         {
-            return await module.DetectCapabilityAsync(cancellationToken).ConfigureAwait(false);
+            return await Task.Run(() => module.DetectCapabilityAsync(cancellationToken), cancellationToken)
+                .WaitAsync(timeout, cancellationToken).ConfigureAwait(false);
         }
         catch (OperationCanceledException)
         {
@@ -101,7 +107,7 @@ public sealed class ScanRunner
                 ModuleId = module.ModuleId,
                 Status = CapabilityStatus.Unavailable,
                 RequiredPrivilege = module.RequiredPrivilege,
-                ReasonCode = ReasonCodes.UnexpectedFailure,
+                ReasonCode = ex is TimeoutException ? ReasonCodes.Timeout : ReasonCodes.UnexpectedFailure,
                 Detail = ex.Message,
             };
         }
@@ -117,7 +123,8 @@ public sealed class ScanRunner
 
         try
         {
-            return await module.ScanAsync(timeoutSource.Token).ConfigureAwait(false);
+            var token = timeoutSource.Token;
+            return await Task.Run(() => module.ScanAsync(token), token).WaitAsync(token).ConfigureAwait(false);
         }
         catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
         {

@@ -79,6 +79,13 @@ public class VerdictCalculatorTests
     }
 
     [Fact]
+    public void AbsentRequiredResultBlocksPass()
+    {
+        var (verdict, _) = VerdictCalculator.Calculate([Result(TestIds.Cpu, ResultStatus.Pass)], Rules);
+        Assert.Equal(OverallVerdict.Incomplete, verdict);
+    }
+
+    [Fact]
     public void EmptySession_IsIncomplete()
     {
         var (verdict, _) = VerdictCalculator.Calculate([], Rules);

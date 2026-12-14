@@ -73,7 +73,7 @@ public sealed class BatteryScanModule : ScanModuleBase
             builder.Add(
                 Measurement.Number($"{prefix}DesignCapacityMWh", PositiveOrNull(battery.DesignedCapacityMWh), "mWh", Source),
                 Measurement.Number($"{prefix}FullChargeCapacityMWh", PositiveOrNull(battery.FullChargedCapacityMWh), "mWh", Source),
-                Measurement.Number($"{prefix}RemainingCapacityMWh", PositiveOrNull(battery.RemainingCapacityMWh), "mWh", Source),
+                Measurement.Number($"{prefix}RemainingCapacityMWh", battery.PowerState.HasValue && battery.RemainingCapacityMWh != uint.MaxValue ? battery.RemainingCapacityMWh : null, "mWh", Source),
                 healthPercent is null
                     ? Measurement.Missing($"{prefix}HealthPercent", ReasonCodes.SensorNotExposed, Source)
                     : Measurement.Number($"{prefix}HealthPercent", healthPercent, "%", Source),
@@ -84,9 +84,13 @@ public sealed class BatteryScanModule : ScanModuleBase
                     ? Measurement.Number($"{prefix}CycleCount", battery.CycleCount, "count", Source)
                     : Measurement.Missing($"{prefix}CycleCount", ReasonCodes.SensorNotExposed, Source),
                 Measurement.Text($"{prefix}PowerSource", DescribePower(battery), Source),
+                Measurement.Number($"{prefix}PowerStateFlags", (uint?)battery.PowerState, "flags", Source),
                 Measurement.Number($"{prefix}VoltageMv", PositiveOrNull(battery.VoltageMv), "mV", Source),
-                Measurement.Number($"{prefix}RateMw", battery.RateMw, "mW", Source));
+                Measurement.Number($"{prefix}RateMw", battery.PowerState.HasValue && battery.RateMw != int.MinValue ? battery.RateMw : null, "mW", Source));
 
+            if (!battery.PowerState.HasValue)
+                builder.Escalate(ResultStatus.Inconclusive).Reason(ReasonCodes.ProviderUnavailable)
+                    .Note("Battery status could not be read.");
             AddAcCrossCheck(builder, battery);
 
             if (healthPercent is { } health)
@@ -127,7 +131,7 @@ public sealed class BatteryScanModule : ScanModuleBase
 
         // OEM battery drivers are known to misreport the power-state bits. Rather than
         // silently pick one source, record the disagreement and leave the result open.
-        if (battery.AcOnline != acOnline.Value)
+        if (battery.PowerState.HasValue && battery.AcOnline != acOnline.Value)
         {
             builder.Escalate(ResultStatus.Inconclusive)
                 .Reason(ReasonCodes.InconsistentProviderData)
@@ -191,5 +195,5 @@ public sealed class BatteryScanModule : ScanModuleBase
         _ => null,
     };
 
-    private static double? PositiveOrNull(uint value) => value > 0 ? value : null;
+    private static double? PositiveOrNull(uint value) => value is > 0 and < uint.MaxValue ? value : null;
 }

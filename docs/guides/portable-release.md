@@ -1,31 +1,23 @@
 # การจัดชุดโปรแกรมและรายงานบน USB
 
-**Draft · ข้อ 13** คำสั่งนี้เป็นตัวอย่างสำหรับโครงสร้างโปรเจกต์ที่เสนอใน [ภาพรวมระบบ](../03-solution-design.md) ยังไม่มีไฟล์โครงการให้ build ในชุดเอกสารนี้
-
-## การสร้างชุดทดสอบ
+**ชุดทดลอง 0.2.1** · รันจากรากโครงการบน Windows ที่มี .NET 10 SDK
 
 ```powershell
-dotnet publish src/LapAudit.App/LapAudit.App.csproj `
-  -c Release `
-  -r win-x64 `
-  --self-contained true
+.\tools\publish-portable.ps1
 ```
 
-Draft release folder layout:
+สคริปต์สร้างชุดใหม่ที่ `out/release/<timestamp>/` พร้อม ZIP และไฟล์ .sha256 ตรวจด้วย `Get-FileHash -Algorithm SHA256` แล้วแตกทั้งชุด อ่าน [คู่มือ USB](usb-field-check.md) ก่อนเริ่ม
 
 ```text
-LapAudit-USB/
+LapAudit-0.2.1-win-x64/
 ├── LapAudit.exe
-├── [runtime / application libraries]
-├── Assets/
-├── Tools/
-│   └── smartmontools/
+├── [app libraries and runtime]
+├── START-HERE.txt
 ├── LICENSES/
-└── Reports/
-    └── <sanitized-device-id>/
-        └── <timestamp>-<unique-session-id>/
-            ├── report.json
-            └── report.html
+└── Reports/                  (สร้างเมื่อส่งออก)
+    └── <device>/<timestamp>-<session>/
+        ├── report.json
+        └── report.html
 ```
 
 Use `AppContext.BaseDirectory` or a verified user-selected destination, never a hard-coded drive letter. Do not infer device identity from a blank or OEM-placeholder serial; fall back to a stable/sanitized label plus unique session ID. If USB is read-only/removed/full, inform the user and preserve the in-memory report for a new destination if possible.

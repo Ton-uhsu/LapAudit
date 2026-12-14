@@ -1,26 +1,24 @@
-# Procedure
+# วิธีตรวจความจุ สถานะไฟ และรายงานแต่ละรอบ
 
-ต้องมี .NET 10 SDK และเครื่องโน้ตบุ๊กที่รันสแกนได้
+ใช้โน้ตบุ๊ก Windows ที่มี .NET 10 SDK เปิด PowerShell จากรากโปรเจกต์ด้วยสิทธิ์ผู้ใช้ทั่วไป บันทึกรุ่นเครื่อง Windows build สิทธิ์ และรุ่นโค้ดที่ทดสอบ
+
+## เทียบความจุและค่าที่อ่านไม่ได้
 
 ```powershell
-# 1. ค่าอ้างอิงจาก Windows
-powercfg /batteryreport /output "C:\LapAudit-verify\battery-report.html"
-
-# 2. ค่าจาก LapAudit
-dotnet run --project tools\LapAudit.Probe -- --out "C:\LapAudit-verify\probe"
-
-# 3. อ่านค่าที่ได้
-Get-ChildItem C:\LapAudit-verify\probe\Reports -Recurse -Filter report.json |
-  Select-Object -Last 1 |
-  ForEach-Object { Get-Content $_.FullName -Raw | ConvertFrom-Json } |
-  Select-Object -ExpandProperty results |
-  Where-Object testId -eq 'BATTERY'
+$root = Join-Path $PWD 'out\verify'
+New-Item -ItemType Directory -Force -Path $root | Out-Null
+powercfg /batteryreport /output (Join-Path $root 'battery-report.html')
+dotnet run --project tools\LapAudit.Probe -- --out $root
 ```
 
-## สิ่งที่ต้องบันทึก
+เปิด `report.json` ในโฟลเดอร์ session ที่เพิ่งสร้างใต้ `Reports` เทียบ DesignCapacityMWh และ FullChargeCapacityMWh กับรายงาน Windows จากเครื่องเดียวกัน ถ้า CycleCount อ่านไม่ได้ ตรวจว่าไม่มีค่าตัวเลขและมีรหัสเหตุผล
 
-- รุ่นเครื่องและ Windows build
-- สิทธิ์ที่ใช้ (standard user หรือ administrator)
-- ค่า design/full-charge capacity ทั้งสองแหล่ง
-- ค่าใดอ่านไม่ได้และรหัสเหตุผลที่ระบบรายงาน
-- ความขัดแย้งระหว่างผู้ให้ข้อมูล ถ้ามี
+## ตรวจซ้ำหลังแก้การแปลสถานะไฟ
+
+1. ตรวจค่าบิตแยกตาม [ตารางเทียบ SDK](results.md) รวมถึงกรณี `0x5` ที่เสียบไฟและชาร์จพร้อมกัน
+2. ถ้าเครื่องและสายอยู่ในสภาพปลอดภัย ให้สแกนแยกรอบขณะเสียบและถอดอะแดปเตอร์ บันทึกสถานะจริง เวลา ค่า PowerSource และ AcLineStatus พร้อมรหัสเหตุผล ถ้ามี
+3. แยกสถานะเสียบไฟออกจากการชาร์จ โดยเฉพาะเมื่อแบตเตอรี่เต็ม ตรวจว่าคำเตือนใดมาจากความจุและคำเตือนใดมาจากสถานะไฟ เก็บผลรอบใหม่แยกจากหลักฐานเดิม
+
+## ตรวจการเขียนลง USB จริง
+
+ตั้งค่า `$root` เป็นโฟลเดอร์ทดสอบใหม่ใน USB ที่ยืนยันปลายทางแล้ว รันคำสั่ง `dotnet run` ด้านบนสองรอบ ตรวจว่าได้คนละ session มี HTML และ JSON ครบทั้งคู่ และไฟล์เดิมไม่เปลี่ยน บันทึกชนิดสื่อและผลตาม [เกณฑ์ข้อ 3](README.md) การรันจาก SDK เพื่อเขียนรายงานลง USB ยังไม่ครอบคลุมการเปิดแอปแบบ self-contained จาก USB

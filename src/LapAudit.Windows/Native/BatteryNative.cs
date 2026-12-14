@@ -27,11 +27,15 @@ public static partial class BatteryNative
     private const uint BatteryInformationLevel = 0;
     private const uint BatteryStatusWaitTimeoutMs = 1000;
 
-    // BATTERY_STATUS.PowerState bits, per the Windows battery-information reference.
-    private const uint BatteryDischarging = 0x00000001;
-    private const uint BatteryCharging = 0x00000002;
-    private const uint BatteryPowerOnLine = 0x00000004;
-    private const uint BatteryCritical = 0x00000008;
+    // Windows SDK shared/poclass.h, BATTERY_STATUS.PowerState
+    [Flags]
+    public enum PowerFlags : uint
+    {
+        Online = 1,
+        Discharging = 2,
+        Charging = 4,
+        Critical = 8
+    }
 
     [StructLayout(LayoutKind.Sequential)]
     private struct SpDeviceInterfaceData
@@ -151,22 +155,20 @@ public static partial class BatteryNative
 
         public uint RemainingCapacityMWh { get; init; }
 
-        public bool Discharging { get; init; }
-
-        public bool Charging { get; init; }
-
-        public bool AcOnline { get; init; }
-
-        public bool Critical { get; init; }
+        public PowerFlags? PowerState { get; init; }
+        public bool Discharging => PowerState?.HasFlag(PowerFlags.Discharging) == true;
+        public bool Charging => PowerState?.HasFlag(PowerFlags.Charging) == true;
+        public bool AcOnline => PowerState?.HasFlag(PowerFlags.Online) == true;
+        public bool Critical => PowerState?.HasFlag(PowerFlags.Critical) == true;
 
         /// <summary>Battery health estimate, only when both capacities were reported.</summary>
         public double? HealthRatio =>
-            DesignedCapacityMWh > 0 && FullChargedCapacityMWh > 0
+            DesignedCapacityMWh is > 0 and < uint.MaxValue && FullChargedCapacityMWh is > 0 and < uint.MaxValue
                 ? (double)FullChargedCapacityMWh / DesignedCapacityMWh
                 : null;
 
         public double? ChargePercent =>
-            FullChargedCapacityMWh > 0
+            PowerState.HasValue && RemainingCapacityMWh != uint.MaxValue && FullChargedCapacityMWh is > 0 and < uint.MaxValue
                 ? Math.Min(100.0, RemainingCapacityMWh * 100.0 / FullChargedCapacityMWh)
                 : null;
     }
@@ -271,10 +273,7 @@ public static partial class BatteryNative
             VoltageMv = hasStatus ? status.Voltage : 0,
             RateMw = hasStatus ? status.Rate : 0,
             RemainingCapacityMWh = hasStatus ? status.Capacity : 0,
-            Discharging = hasStatus && (status.PowerState & BatteryDischarging) != 0,
-            AcOnline = hasStatus && (status.PowerState & BatteryPowerOnLine) != 0,
-            Charging = hasStatus && (status.PowerState & BatteryCharging) != 0,
-            Critical = hasStatus && (status.PowerState & BatteryCritical) != 0,
+            PowerState = hasStatus ? (PowerFlags)status.PowerState : null,
         };
     }
 

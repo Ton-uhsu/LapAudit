@@ -19,14 +19,22 @@ LapAudit ช่วยผู้ตรวจเช็กโน้ตบุ๊ก W
 - [การจัดชุดโปรแกรมบน USB](guides/portable-release.md) · ข้อ 13
 - [ความเสี่ยงและหลักฐานที่ต้องตรวจสอบ](guides/validation.md) · ข้อ 14 และ 16
 
+## ชุดทดสอบ 0.2.1
+
+[ผลแก้โฟกัสคีย์บอร์ด](roadmap/phase-04-guided-hardware/test-004-guided-devices/results.md) · หลักฐานการตรวจรับรุ่นก่อนหน้าคงไว้ตามรุ่นที่ทดสอบจริง
+
+[คู่มือทดสอบ USB](guides/usb-field-check.md) · [สรุปผลตรวจรับ V1](roadmap/phase-06-release-validation/test-006-release-candidate/results.md)
+
 ## ความคืบหน้า
+
+เปิด [แผนทั้ง 7 ระยะและเกณฑ์รับ V1](02-project-roadmap.md) เพื่อดูงานที่ทำคู่กันได้ จากแต่ละระยะเลือก TASK เพื่อดูขอบเขตและ TEST เพื่อดูวิธีทดสอบกับผลจริง
 
 | เฟส | สรุป | หลักฐาน |
 | --- | --- | --- |
-| [Phase 01 · Read-only scan](roadmap/phase-01-read-only-scan/README.md) | สแกนระบบ 12 โมดูล + export JSON/HTML ทำงานบนเครื่องจริง | [test-001](roadmap/phase-01-read-only-scan/test-001-battery-vs-powercfg/results.md) |
+| [Phase 01 · Read-only scan](roadmap/phase-01-read-only-scan/README.md) | ผ่านบางส่วน · สแกนและออกรายงานได้บนเครื่องเดียว แก้สถานะไฟแล้ว รอทดสอบขณะถอดสาย | [test-001](roadmap/phase-01-read-only-scan/test-001-battery-vs-powercfg/results.md) |
 
 ## โค้ด
 
-โครงสร้างตาม [ภาพรวมการออกแบบ](03-solution-design.md) ข้อ 11 อยู่ที่ `src/` มี `LapAudit.Probe` เป็น console harness สำหรับรันสแกนโดยไม่ต้องมี UI
+ดู [วิธี build และรัน LapAudit.Probe](../README.md) สำหรับสแกนผ่าน command line และ [ภาพรวมระบบ](03-solution-design.md) สำหรับโครงสร้างปัจจุบันและแบบร่าง WPF
 
 เมื่อปรับขอบเขต ให้เริ่มที่ 01 แล้วตรวจรหัสอ้างอิงใน 02 หากเปลี่ยนเทคโนโลยี ให้บันทึกเหตุผลใน ADR และปรับภาพรวมใน 03

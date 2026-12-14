@@ -28,7 +28,7 @@ public sealed record InspectionRuleSet
 
     public static InspectionRuleSet Default { get; } = new()
     {
-        Version = "0.1",
+        Version = "0.2",
         RequiredTestIds = new HashSet<string>(StringComparer.Ordinal)
         {
             TestIds.SystemInventory,

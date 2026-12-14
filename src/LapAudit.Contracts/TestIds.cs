@@ -20,6 +20,7 @@ public static class TestIds
     public const string Display = "DISPLAY";
     public const string DevicesAndDrivers = "DEVICES_AND_DRIVERS";
     public const string AudioEndpoints = "AUDIO_ENDPOINTS";
+    public const string NetworkCheck = "NETWORK_CHECK";
     public const string Network = "NETWORK";
     public const string WindowsHealth = "WINDOWS_HEALTH";
     public const string SecurityStatus = "SECURITY_STATUS";

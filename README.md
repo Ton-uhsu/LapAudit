@@ -1,17 +1,33 @@
 # LapAudit
 
-Portable, offline Windows notebook inspection tool: open it from a USB stick, it scans the
-machine automatically, walks the technician through hardware tests, then writes an HTML + JSON
-report back to the USB.
+LapAudit 0.2.1 is a Windows x64 test build for the V1 inspection workflow. It scans the
+machine, guides hardware checks, records physical defects and writes local HTML and JSON.
+The current package is unsigned. Physical USB and multi-device acceptance are pending.
 
-Read the [documentation index](docs/00-documentation-index.md) first. That index is in Thai and
-is the entry point for scope, roadmap and design.
+In 0.2.1 the keyboard test takes focus on entry. Esc pauses it. Click the keyboard
+or the resume button after editing notes. This test only handles focused key events.
 
-## Status
+- [USB field checklist (Thai)](docs/guides/usb-field-check.md)
+- [Documentation](docs/00-documentation-index.md) · [Roadmap](docs/02-project-roadmap.md)
+- [Release evidence and open checks](docs/roadmap/phase-06-release-validation/test-006-release-candidate/results.md)
 
-Phase 01 (read-only scan) is implemented and verified on physical hardware. Guided hardware
-tests, physical checklist, and the WPF shell are not implemented yet — see
-[the roadmap](docs/02-project-roadmap.md).
+## Desktop and portable build
+
+Extract the entire ZIP and open `LapAudit.exe`. No SDK is needed for the self-contained build.
+Reports include device identifiers. Keep them private. For development, run from the repository root.
+
+```powershell
+dotnet run --project src/LapAudit.App
+.\tools\publish-portable.ps1
+```
+
+The script creates a fresh folder, ZIP and SHA-256 under `out/release/<timestamp>/`.
+The opt-in desktop smoke test uses real system data, skips manual verdicts and writes local
+reports and screenshots under the specified directory.
+
+```powershell
+dotnet run -c Release --project tests/LapAudit.UITests -- out/ui-check
+```
 
 ## Requirements
 
@@ -28,8 +44,7 @@ dotnet test tests\LapAudit.UnitTests\LapAudit.UnitTests.csproj
 
 ## Run a scan now (headless)
 
-There is no UI yet, so use the probe harness. It performs the real automatic scan and writes
-the same report files the app will write.
+The probe runs the same automatic modules without opening WPF. Missing mandatory manual checks leave coverage incomplete.
 
 ```powershell
 # Writes to <dir>\Reports\<device>\<timestamp>-<session>\{report.json,report.html}
@@ -48,6 +63,7 @@ Options: `--out <dir>`, `--technician <id>`, `--asset-tag <tag>`, `--timeout <se
 
 | Path | Purpose |
 | --- | --- |
+| `src/LapAudit.App` | WPF session, guided checks, review and export. |
 | `src/LapAudit.Contracts` | Result/report model and JSON contract. No dependencies. |
 | `src/LapAudit.Core` | Session, verdict rules, path building, module abstractions. |
 | `src/LapAudit.Windows` | WMI, battery IOCTL and P/Invoke providers. |

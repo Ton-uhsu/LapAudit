@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\LapAudit.Contracts\LapAudit.Contracts.csproj" />
+    <ProjectReference Include="..\LapAudit.Core\LapAudit.Core.csproj" />
+    <ProjectReference Include="..\LapAudit.Diagnostics\LapAudit.Diagnostics.csproj" />
+    <ProjectReference Include="..\LapAudit.Reporting\LapAudit.Reporting.csproj" />
+    <ProjectReference Include="..\LapAudit.Windows\LapAudit.Windows.csproj" />
+    <ProjectReference Include="..\LapAudit.Hardware\LapAudit.Hardware.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>LapAudit</AssemblyName>
+    <RootNamespace>LapAudit.App</RootNamespace>
+    <UseWPF>true</UseWPF>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="LapAudit.UITests" />
+    <PackageReference Include="NAudio.WinMM" Version="2.2.1" />
+  </ItemGroup>
+</Project>

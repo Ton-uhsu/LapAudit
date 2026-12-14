@@ -36,19 +36,30 @@ public sealed class StorageScanModule : ScanModuleBase
 
         builder.Add(Measurement.Number("PhysicalDiskCount", disks.Count, "count", SourceName));
 
+        var storage = WmiQuery.Select("SELECT Number, Size, BusType FROM MSFT_Disk",
+            @"root\Microsoft\Windows\Storage");
         var index = 0;
         foreach (var disk in disks)
         {
             var prefix = disks.Count > 1 ? $"Disk{index}." : string.Empty;
-            var size = disk.Long("Size");
+            var number = disk.UInt("Index");
+            var match = number.HasValue ? storage.FirstOrDefault(d => d.UInt("Number") == number) : null;
+            var physicalSize = match?.Long("Size");
+            var size = physicalSize is > 0 ? physicalSize : disk.Long("Size");
+            var bus = match?.UInt("BusType") switch
+            {
+                7 => "USB", 8 => "RAID", 10 => "SAS", 11 => "SATA", 17 => "NVMe", _ => null
+            };
             var status = disk.String("Status");
 
             builder.Add(
                 Measurement.Text($"{prefix}Model", disk.String("Model"), SourceName),
                 Measurement.Text($"{prefix}Serial", disk.String("SerialNumber"), SourceName),
-                Measurement.Text($"{prefix}InterfaceType", disk.String("InterfaceType"), SourceName),
+                Measurement.Text($"{prefix}InterfaceType", bus ?? disk.String("InterfaceType"),
+                    bus != null ? "MSFT_Disk" : SourceName),
+                Measurement.Number($"{prefix}Partitions", disk.UInt("Partitions"), "count", SourceName),
                 Measurement.Text($"{prefix}MediaType", disk.String("MediaType"), SourceName),
-                Measurement.Number($"{prefix}SizeBytes", size, "bytes", SourceName),
+                Measurement.Number($"{prefix}SizeBytes", size, "bytes", physicalSize is > 0 ? "MSFT_Disk" : SourceName),
                 Measurement.Text($"{prefix}Status", status, SourceName),
                 Measurement.Text($"{prefix}FirmwareRevision", disk.String("FirmwareRevision"), SourceName));
 
@@ -68,7 +79,7 @@ public sealed class StorageScanModule : ScanModuleBase
         return Completed;
     }
 
-    private static void AddVolumeUsage(ResultBuilder builder)
+    private void AddVolumeUsage(ResultBuilder builder)
     {
         var volumes = WmiQuery.Select("SELECT * FROM Win32_LogicalDisk WHERE DriveType = 3");
         var systemDrive = Path.GetPathRoot(Environment.SystemDirectory)?.TrimEnd('\\');
@@ -92,8 +103,8 @@ public sealed class StorageScanModule : ScanModuleBase
                 Measurement.Number($"{prefix}FreeBytes", free, "bytes", "WMI:Win32_LogicalDisk"),
                 Measurement.Number($"{prefix}FreePercent", freePercent, "%", "WMI:Win32_LogicalDisk"));
 
-            if (freePercent is not null && freePercent < 10.0 &&
-                string.Equals(deviceId.TrimEnd(':'), systemDrive, StringComparison.OrdinalIgnoreCase))
+            if (freePercent is not null && freePercent < Rules.FreeSpaceWarnPercent &&
+                string.Equals(deviceId, systemDrive, StringComparison.OrdinalIgnoreCase))
             {
                 builder.Escalate(ResultStatus.Warning);
                 builder.Note($"System volume {deviceId} has {freePercent.Value.ToString("F1", CultureInfo.InvariantCulture)}% free.");
