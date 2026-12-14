@@ -1,0 +1,13 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+TestResults/
+artifacts/
+publish/
+Reports/
+*.log
+
+# Local scan output from the probe harness
+tools/LapAudit.Probe/out/
