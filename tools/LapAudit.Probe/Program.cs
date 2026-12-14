@@ -113,6 +113,11 @@ internal static class Program
         }
 
         var destination = options.OutputDirectory ?? AppContext.BaseDirectory;
+        if (!EnsureDestination(destination))
+        {
+            return 2;
+        }
+
         var exporter = new ReportExporter();
         var export = exporter.Export(report, destination);
 
@@ -127,6 +132,24 @@ internal static class Program
         Console.WriteLine($"  JSON: {export.JsonPath}");
         Console.WriteLine($"  HTML: {export.HtmlPath}");
         return 0;
+    }
+
+    /// <summary>
+    /// Creates the destination when it is missing so a mistyped drive letter fails early
+    /// with a clear message instead of surfacing later as an export error.
+    /// </summary>
+    private static bool EnsureDestination(string destination)
+    {
+        try
+        {
+            Directory.CreateDirectory(destination);
+            return true;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
+        {
+            Console.WriteLine($"Cannot use output directory '{destination}': {ex.Message}");
+            return false;
+        }
     }
 }
 
@@ -183,6 +206,7 @@ internal sealed record ProbeOptions(
 
               -o, --out <dir>        Destination root; the report goes to <dir>\Reports\...
                                      Defaults to the executable folder (the USB root).
+                                     The folder is created if it does not exist.
                   --technician <id>  Optional technician id recorded in the report.
                   --asset-tag <tag>  Optional asset tag recorded in the report.
                   --timeout <secs>   Per-module timeout in seconds. Default 30.
